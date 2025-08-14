@@ -1,3 +1,4 @@
+#23BCT0091 Shreeyash Ugale
 import random
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -59,14 +60,16 @@ def simulate(N, k, T=1000, log_events=True):
         timeline.Start = cur
         timeline.length -= len(same_slot)
 
-        if len(same_slot) == 1:  # success
+         # success
+        if len(same_slot) == 1: 
             r = same_slot[0]
             throughput += 1
             if log_events and Tc%500==0: # reduce logging
                 log(f"  Slot {Tc}: SUCCESS node={r.NN} msg={r.Msg_no} attempt={r.Req_no}")
             if r.Msg_no < k and Tc < T:
                 timeline.insert_sorted(Req(r.NN, random.randint(Tc+1, T), 1, r.Msg_no+1))
-        else:  # collision
+         # collision
+        else: 
             if log_events and Tc%500==0: # reduce logging
                 log(f"  Slot {Tc}: COLLISION nodes={[r.NN for r in same_slot]}")
             for r in same_slot:
@@ -77,7 +80,6 @@ def simulate(N, k, T=1000, log_events=True):
         log(f"[{datetime.now().isoformat(timespec='seconds')}] RUN END throughput={throughput}")
     return throughput
 
-# ---- Main experiment ----
 if __name__ == "__main__":
     with open(LOG_FILE, "w") as f:
         f.write("BCSE308P Assessment 2: Simulation Log - Shreeyash Ugale 23BCT0091 - Reduced Logs\n")
